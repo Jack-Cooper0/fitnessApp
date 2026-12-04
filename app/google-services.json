@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "206133717771",
+    "project_id": "fitnessapp-8ed57",
+    "storage_bucket": "fitnessapp-8ed57.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206133717771:android:d918246c1b43e7f1a6500e",
+        "android_client_info": {
+          "package_name": "org.insbaixcamp.fitnessapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADNsofY2mQN41rzPVasQLjujvAkQfxZsk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
