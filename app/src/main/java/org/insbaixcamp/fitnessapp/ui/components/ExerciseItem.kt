@@ -17,13 +17,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import org.insbaixcamp.fitnessapp.data.Exercise
-import java.util.Locale.getDefault
+
 
 @Composable
 fun ExerciseItem(exercise: Exercise) {
@@ -63,9 +64,10 @@ fun ExerciseItem(exercise: Exercise) {
                     .weight(1f)
                     .padding(8.dp)
             ) {
+                val locale = LocalConfiguration.current.locales[0]
                 Text(
                     text = exercise.name.replaceFirstChar {
-                        if (it.isLowerCase()) it.titlecase(getDefault()) else it.toString()
+                        if (it.isLowerCase()) it.titlecase(locale) else it.toString()
                     },
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
