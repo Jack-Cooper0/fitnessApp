@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
+import androidx.test.espresso.Espresso
 import org.insbaixcamp.fitnessapp.ui.screen.WeightTrackingScreen
 import org.insbaixcamp.fitnessapp.ui.theme.FitnessAppTheme
 import org.junit.Rule
@@ -25,6 +26,7 @@ class WeightTrackingIntegrationTest {
 
         composeRule.onNode(hasSetTextAction())
             .performTextReplacement("80")
+        Espresso.closeSoftKeyboard()
         composeRule.onNodeWithText("Guardar pes")
             .performClick()
         composeRule.onNodeWithText("27.68 ")
