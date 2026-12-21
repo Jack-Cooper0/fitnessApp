@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -208,11 +209,11 @@ fun EditRoutineScreen(
                                     modifier = imageModifier
                                 )
                             }
-
+                            val locale = LocalConfiguration.current.locales[0]
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = exercise.name.replaceFirstChar {
-                                        if (it.isLowerCase()) it.titlecase(getDefault()) else it.toString()
+                                        if (it.isLowerCase()) it.titlecase(locale) else it.toString()
                                     },
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 15.sp
