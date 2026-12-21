@@ -58,7 +58,7 @@ import org.insbaixcamp.fitnessapp.data.Exercise
 import org.insbaixcamp.fitnessapp.data.RoutineExercise
 import org.insbaixcamp.fitnessapp.ui.theme.FitnessAppTheme
 import org.insbaixcamp.fitnessapp.vm.ExerciseViewModel
-import java.util.Locale.getDefault
+
 
 @Composable
 fun EditRoutineScreen(
