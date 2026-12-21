@@ -67,6 +67,12 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 600
           script: ./gradlew connectedCheck
+      - name: Pujar informe de proves d'integració
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-report
+          path: app/build/reports/androidTests/connected/
 
   # 4. Generar APK Debug
   generar-apk-debug:
