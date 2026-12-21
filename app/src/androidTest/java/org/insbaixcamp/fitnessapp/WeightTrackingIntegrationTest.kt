@@ -30,7 +30,7 @@ class WeightTrackingIntegrationTest {
         Espresso.closeSoftKeyboard()
         composeRule.onNodeWithText("Guardar pes")
             .performClick()
-        composeRule.onNodeWithText("27.68 ")
+        composeRule.onNodeWithText("27.68")
             .performScrollTo()
             .assertIsDisplayed()
     }
