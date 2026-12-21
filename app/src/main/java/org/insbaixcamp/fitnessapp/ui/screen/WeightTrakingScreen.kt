@@ -37,6 +37,7 @@ fun WeightTrackingScreen(
 ) {
     val TAG = "WeightTrackingScreen"
     val weightTrackingList = remember { mutableStateListOf<WeightTraking>() }
+    var pesActualState by remember { mutableStateOf(pesActual) }
     var pesNouText by remember { mutableStateOf(pesActual.toString()) }
 
     Column(Modifier.fillMaxWidth()) {
@@ -47,7 +48,7 @@ fun WeightTrackingScreen(
                     .padding(8.dp)
             ) {
                 Text("pes actual")
-                Text("$pesActual Kg")
+                Text("$pesActualState Kg")
             }
             Card(
                 Modifier
@@ -63,7 +64,7 @@ fun WeightTrackingScreen(
                     .padding(8.dp)
             ) {
                 Text("IMC")
-                val imc = CalcularImc.calcularImc(pesActual, alçada)
+                val imc = CalcularImc.calcularImc(pesActualState, alçada)
                 Text(imc.toString())
             }
         }
@@ -84,6 +85,7 @@ fun WeightTrackingScreen(
                     val data = System.currentTimeMillis()
                     val weightTracking = WeightTraking(data, pesDouble)
                     weightTrackingList.add( weightTracking)
+                    pesActualState = pesDouble
                     Log.i(TAG, "Object weightTracking: $weightTracking")
                     Log.i(TAG, "List weightTracking: $weightTrackingList")
                 }
