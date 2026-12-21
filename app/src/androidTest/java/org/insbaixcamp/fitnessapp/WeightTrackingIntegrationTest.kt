@@ -29,7 +29,7 @@ class WeightTrackingIntegrationTest {
             .performTextReplacement("80")
         composeRule.onNodeWithText("Guardar pes")
             .performClick()
-        composeRule.onNodeWithText("27.68 ")
+        composeRule.onNodeWithText("27.68")
             .assertIsDisplayed()
     }
 }
